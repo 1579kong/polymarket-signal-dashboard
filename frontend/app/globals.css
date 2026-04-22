@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --bg:         rgb(13, 22, 38);
-  --bg-card:    #111e30;
-  --bg-hover:   #152237;
-  --border:     #243550;
-  --text:       #f1f5f9;
-  --text-muted: #64748b;
+  --bg:         rgb(5, 10, 20);
+  --bg-card:    #080f1c;
+  --bg-hover:   #0d1828;
+  --border:     #1a2a40;
+  --text:       #e2e8f0;
+  --text-muted: #7a90a8;
   --accent:     #38bdf8;
   --green:      #22c55e;
   --green-dim:  #1a6b3a;

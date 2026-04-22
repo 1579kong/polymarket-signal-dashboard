@@ -21,14 +21,14 @@ export default function ModelSnapshot({
     <div style={{ marginBottom: '32px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '24px' }}>
         <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#a855f7' }} />
-        <div style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '2px', fontFamily: '"Courier New", monospace' }}>
+        <div style={{ fontSize: '10px', color: '#8a9ab5', textTransform: 'uppercase', letterSpacing: '2px', fontFamily: '"Courier New", monospace' }}>
           MODEL SNAPSHOT
         </div>
       </div>
       
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px', marginBottom: '24px' }}>
         <div style={{ padding: '12px', border: '1px solid #1e293b', borderRadius: '2px' }}>
-          <div style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '1px', fontFamily: '"Courier New", monospace', marginBottom: '8px' }}>
+          <div style={{ fontSize: '10px', color: '#8a9ab5', textTransform: 'uppercase', letterSpacing: '1px', fontFamily: '"Courier New", monospace', marginBottom: '8px' }}>
             TRUE SENTIMENT
           </div>
           <div style={{ fontSize: '18px', color: ts > 0 ? '#22c55e' : '#ef4444', fontFamily: '"Courier New", monospace' }}>
@@ -37,7 +37,7 @@ export default function ModelSnapshot({
         </div>
         
         <div style={{ padding: '12px', border: '1px solid #1e293b', borderRadius: '2px' }}>
-          <div style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '1px', fontFamily: '"Courier New", monospace', marginBottom: '8px' }}>
+          <div style={{ fontSize: '10px', color: '#8a9ab5', textTransform: 'uppercase', letterSpacing: '1px', fontFamily: '"Courier New", monospace', marginBottom: '8px' }}>
             BLACK-SCHOLES NEUTRAL
           </div>
           <div style={{ fontSize: '18px', color: '#f8fafc', fontFamily: '"Courier New", monospace' }}>
@@ -46,7 +46,7 @@ export default function ModelSnapshot({
         </div>
         
         <div style={{ padding: '12px', border: '1px solid #1e293b', borderRadius: '2px' }}>
-          <div style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '1px', fontFamily: '"Courier New", monospace', marginBottom: '8px' }}>
+          <div style={{ fontSize: '10px', color: '#8a9ab5', textTransform: 'uppercase', letterSpacing: '1px', fontFamily: '"Courier New", monospace', marginBottom: '8px' }}>
             AVG PRICE UP
           </div>
           <div style={{ fontSize: '18px', color: '#38bdf8', fontFamily: '"Courier New", monospace' }}>
@@ -55,7 +55,7 @@ export default function ModelSnapshot({
         </div>
         
         <div style={{ padding: '12px', border: '1px solid #1e293b', borderRadius: '2px' }}>
-          <div style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '1px', fontFamily: '"Courier New", monospace', marginBottom: '8px' }}>
+          <div style={{ fontSize: '10px', color: '#8a9ab5', textTransform: 'uppercase', letterSpacing: '1px', fontFamily: '"Courier New", monospace', marginBottom: '8px' }}>
             STOCK VOL (ANN)
           </div>
           <div style={{ fontSize: '18px', color: '#f8fafc', fontFamily: '"Courier New", monospace' }}>
@@ -65,10 +65,10 @@ export default function ModelSnapshot({
       </div>
       
       <div style={{ background: 'transparent', borderLeft: '2px solid #1e3a8a', paddingLeft: '16px' }}>
-        <div style={{ fontSize: '10px', color: '#475569', textTransform: 'uppercase', letterSpacing: '2px', fontFamily: '"Courier New", monospace', marginBottom: '12px' }}>
+        <div style={{ fontSize: '10px', color: '#647a96', textTransform: 'uppercase', letterSpacing: '2px', fontFamily: '"Courier New", monospace', marginBottom: '12px' }}>
           SIGNAL INTERPRETATION
         </div>
-        <div style={{ fontSize: '12px', color: '#64748b', lineHeight: 1.6, fontFamily: '"Courier New", monospace' }}>
+        <div style={{ fontSize: '12px', color: '#8a9ab5', lineHeight: 1.6, fontFamily: '"Courier New", monospace' }}>
           Crowd assigns {(avgUp * 100).toFixed(1)}% up-probability. BS fair value at current vol ({(volAnn * 100).toFixed(1)}% ann) and time to close puts neutral at {(bs * 100).toFixed(1)}%. The {excess.toFixed(1)}pp excess is dynamically captured for {ticker} over the last {days} days.
         </div>
       </div>

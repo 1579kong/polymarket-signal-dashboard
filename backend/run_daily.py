@@ -123,8 +123,8 @@ def step3_attach_stock(ob: Orderbook, raw: pd.DataFrame) -> pd.DataFrame:
 def step4_build_and_save_panel(enriched: pd.DataFrame, dry_run: bool) -> pd.DataFrame:
     """
     Collapse to 5-min windows, compute true_sentiment and lead-lag columns.
-    Saves panel_15m.csv.
-    Returns the final panel.
+    Merges with existing panel_15m.csv (incremental) and saves.
+    Returns the final merged panel.
     """
     logging.info("collapsing to windows...")
     panel = collapse_to_windows(enriched, minutes=INTRADAY_WINDOW_MINUTES)
@@ -140,8 +140,20 @@ def step4_build_and_save_panel(enriched: pd.DataFrame, dry_run: bool) -> pd.Data
             panel_clean[col] = panel_clean[col].dt.tz_localize(None)
 
         path = DATA_DIR / "panel_15m.csv"
-        panel_clean.to_csv(path, index=False)
-        logging.info(f"saved: {path}")
+
+        # Merge with existing CSV — keep old rows, overwrite overlapping rows with new data
+        if path.exists():
+            existing = pd.read_csv(path)
+            combined = pd.concat([existing, panel_clean], ignore_index=True)
+            combined["TIMESTAMP"] = pd.to_datetime(combined["TIMESTAMP"])
+            combined = combined.sort_values(["KEY", "TIMESTAMP"])
+            combined = combined.drop_duplicates(subset=["KEY", "TIMESTAMP"], keep="last")
+            combined.to_csv(path, index=False)
+            logging.info(f"merged into existing panel: {len(combined)} rows total (was {len(existing)}, added {len(panel_clean)})")
+            return combined
+        else:
+            panel_clean.to_csv(path, index=False)
+            logging.info(f"saved new panel: {path}")
 
     return panel
 
@@ -300,8 +312,21 @@ def run(dry_run: bool = False) -> None:
         logging.info("MODE: DRY RUN — files will NOT be written")
     logging.info("=" * 52)
 
+    # Incremental: only fetch since last panel date (+ 2 day buffer)
+    days_to_fetch = DAYS_BACK
+    panel_path = DATA_DIR / "panel_15m.csv"
+    if panel_path.exists():
+        try:
+            existing = pd.read_csv(panel_path, usecols=["TIMESTAMP"])
+            last_ts = pd.to_datetime(existing["TIMESTAMP"]).max()
+            days_since = (datetime.utcnow() - last_ts.to_pydatetime().replace(tzinfo=None)).days + 2
+            days_to_fetch = max(2, min(days_since, DAYS_BACK))
+            logging.info(f"incremental mode: fetching last {days_to_fetch} days (last data: {last_ts.date()})")
+        except Exception as e:
+            logging.warning(f"could not read existing panel, falling back to full fetch: {e}")
+
     ob = Orderbook(
-        days_back=DAYS_BACK,
+        days_back=days_to_fetch,
         start_day_from_now=0,
         intraday_minutes=INTRADAY_WINDOW_MINUTES,
     )

@@ -50,7 +50,7 @@ export default function AssetPageHeader({
 }: Props) {
   const meta = ASSET_META[ticker]
   const isPos = !!return1D && return1D.startsWith('+')
-  const probColor = polyProb === null ? '#64748b' : polyProb >= 0.5 ? '#60a5fa' : '#f87171'
+  const probColor = polyProb === null ? '#8a9ab5' : polyProb >= 0.5 ? '#60a5fa' : '#f87171'
 
   return (
     <div
@@ -82,7 +82,7 @@ export default function AssetPageHeader({
           <div
             style={{
               fontSize: '15px',
-              color: '#64748b',
+              color: '#8a9ab5',
               fontFamily: '"Courier New", monospace',
               letterSpacing: '1px',
             }}
@@ -108,7 +108,7 @@ export default function AssetPageHeader({
             {return1D ?? 'N/A'}
           </div>
           <div style={{ width: '1px', height: '24px', background: '#243550' }} />
-          <div style={{ fontSize: '12px', color: '#64748b', fontFamily: '"Courier New", monospace', lineHeight: 1.2 }}>
+          <div style={{ fontSize: '12px', color: '#8a9ab5', fontFamily: '"Courier New", monospace', lineHeight: 1.2 }}>
             Poly Up
             <br />
             probability
@@ -116,7 +116,7 @@ export default function AssetPageHeader({
           <div style={{ fontSize: '20px', color: probColor, fontFamily: '"Courier New", monospace' }}>
             {polyProb === null ? '—' : `${Math.round(polyProb * 100)}%`}
           </div>
-          <div style={{ fontSize: '11px', color: '#64748b', fontFamily: '"Courier New", monospace', lineHeight: 1.2 }}>
+          <div style={{ fontSize: '11px', color: '#8a9ab5', fontFamily: '"Courier New", monospace', lineHeight: 1.2 }}>
             latest
             <br />
             {fmtDateLabel(latestDate)}
@@ -139,7 +139,7 @@ export default function AssetPageHeader({
                   borderRadius: '2px',
                   fontFamily: '"Courier New", monospace',
                   background: active ? '#1a365d' : 'transparent',
-                  color: active ? '#60a5fa' : '#475569',
+                  color: active ? '#60a5fa' : '#647a96',
                   border: active ? '1px solid #2563eb' : '1px solid #1e293b',
                   textDecoration: 'none',
                   letterSpacing: '0.8px',

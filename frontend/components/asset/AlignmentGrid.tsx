@@ -34,7 +34,7 @@ export default function AlignmentGrid({
     <div style={{ marginBottom: '32px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '24px' }}>
         <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#eab308' }} />
-        <div style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '2px', fontFamily: '"Courier New", monospace' }}>
+        <div style={{ fontSize: '10px', color: '#8a9ab5', textTransform: 'uppercase', letterSpacing: '2px', fontFamily: '"Courier New", monospace' }}>
           HISTORICAL ALIGNMENT &middot; LAST {maxDays} DAYS
         </div>
       </div>
@@ -57,7 +57,7 @@ export default function AlignmentGrid({
             }
 
             const { entry } = cell
-            let bg = '#475569'
+            let bg = '#647a96'
             if (entry.quadrant === 'green') bg = '#22c55e'
             else if (entry.quadrant === 'red') bg = '#dc2626'
             else if (entry.quadrant === 'yellow') bg = '#b45309'
@@ -78,17 +78,17 @@ export default function AlignmentGrid({
         </div>
         
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '120px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '10px', color: '#64748b', fontFamily: '"Courier New", monospace' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '10px', color: '#8a9ab5', fontFamily: '"Courier New", monospace' }}>
             <div style={{ width: '10px', height: '10px', background: '#22c55e' }} /> Aligned {aligned}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '10px', color: '#64748b', fontFamily: '"Courier New", monospace' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '10px', color: '#8a9ab5', fontFamily: '"Courier New", monospace' }}>
             <div style={{ width: '10px', height: '10px', background: '#dc2626' }} /> Opposed {opposed}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '10px', color: '#64748b', fontFamily: '"Courier New", monospace' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '10px', color: '#8a9ab5', fontFamily: '"Courier New", monospace' }}>
             <div style={{ width: '10px', height: '10px', background: '#b45309' }} /> Mixed {mixed}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '10px', color: '#64748b', fontFamily: '"Courier New", monospace' }}>
-            <div style={{ width: '10px', height: '10px', background: '#475569' }} /> Low vol {lowVol}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '10px', color: '#8a9ab5', fontFamily: '"Courier New", monospace' }}>
+            <div style={{ width: '10px', height: '10px', background: '#647a96' }} /> Low vol {lowVol}
           </div>
           
           <div style={{ marginTop: '4px', paddingTop: '8px', borderTop: '1px solid #1e293b', fontSize: '11px', color: '#22c55e', fontFamily: '"Courier New", monospace', fontWeight: 600 }}>

@@ -21,16 +21,17 @@ export default async function AssetPage({
   searchParams: Promise<{ days?: string }>
 }) {
   const { ticker } = await params
-  const { days: daysParam } = await searchParams
+  const { days: daysParam, extended: extendedParam } = await searchParams
   const upperTicker = ticker.toUpperCase()
   const requestedDays = Math.min(60, Math.max(1, Number.parseInt(daysParam ?? '60', 10) || 60))
+  const isExtended = extendedParam === '1'
 
   if (!ALL_TICKERS.includes(upperTicker as Ticker)) {
     notFound()
   }
 
   const [dataResult, preopenResult, heatmapResult] = await Promise.allSettled([
-    fetchAsset(upperTicker, requestedDays),
+    fetchAsset(upperTicker, requestedDays, isExtended),
     fetchAssetPreopen(upperTicker),
     fetchHeatmap(requestedDays)
   ])
@@ -83,6 +84,9 @@ export default async function AssetPage({
             days={requestedDays}
             stock={data.stock_series}
             prob={data.probability_series}
+            sentiment={data.true_sentiment_series}
+            extended={isExtended}
+            ticker={upperTicker}
           />
           
           <TrueSentimentPanel tsData={data.true_sentiment_series} />

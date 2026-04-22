@@ -42,8 +42,8 @@ function TabBar({ active, onChange }: { active: Tab; onChange: (t: Tab) => void 
               borderRight: isActive ? '1px solid #1e40af' : '1px solid #0f1a2a',
               borderBottom: 'none',
               borderRadius: '5px 5px 0 0',
-              background: isActive ? '#0d1e3a' : '#060c16',
-              color: isActive ? '#ffffff' : '#64748b',
+              background: isActive ? '#0d1e3a' : '#030609',
+              color: isActive ? '#ffffff' : '#8a9ab5',
               transition: 'all 0.15s',
               position: 'relative',
               bottom: '-1px',
@@ -94,7 +94,7 @@ function Banner({ records }: { records: LiveRecord[] }) {
   const duped = [...items, ...items]
   const duration = items.length * 3
   return (
-    <div style={{ width: '100%', height: '52px', background: '#060c16', borderBottom: '1px solid #111e2e', overflow: 'hidden', display: 'flex', alignItems: 'center' }}>
+    <div style={{ width: '100%', height: '52px', background: '#030609', borderBottom: '1px solid #111e2e', overflow: 'hidden', display: 'flex', alignItems: 'center' }}>
       <style>{`@keyframes scrollBanner{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}`}</style>
       <div style={{ display: 'flex', animation: `scrollBanner ${duration}s linear infinite`, width: 'max-content' }}>
         {duped.map((rec, i) => (
@@ -137,7 +137,7 @@ const CAT_COLOR: Record<string, string> = {
   Politics:    '#94a3b8',
 }
 function probColor(p: number | null) {
-  if (p === null) return '#475569'
+  if (p === null) return '#647a96'
   return p > 0.6 ? '#22c55e' : p < 0.4 ? '#ef4444' : '#94a3b8'
 }
 function fmtVol(v: number | null) {
@@ -173,7 +173,7 @@ function CandleStrip({ label, symData }: { label: string; symData: SymbolData | 
   return (
     <div style={{ borderBottom: '1px solid #0f1a2a', padding: '3px 4px 0' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <span style={{ fontSize: '8px', fontWeight: 'bold', color: '#64748b' }}>{label}</span>
+        <span style={{ fontSize: '8px', fontWeight: 'bold', color: '#8a9ab5' }}>{label}</span>
         <div style={{ display: 'flex', gap: '5px' }}>
           <span style={{ fontSize: '9px', fontWeight: 'bold', color: '#f1f5f9' }}>{fmtPrice(last)}</span>
           <span style={{ fontSize: '8px', color: accent }}>{pct >= 0 ? '+' : ''}{pct.toFixed(2)}%</span>
@@ -196,7 +196,7 @@ function CandleStrip({ label, symData }: { label: string; symData: SymbolData | 
 }
 
 function CatBadge({ category }: { category: string }) {
-  const c = CAT_COLOR[category] ?? '#475569'
+  const c = CAT_COLOR[category] ?? '#647a96'
   return (
     <span style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', color: c, background: c + '18', border: `1px solid ${c}33`, borderRadius: '3px', padding: '2px 8px' }}>
       {category}
@@ -219,7 +219,7 @@ function FeaturedCard({ card }: { card: PolyCard }) {
           <CatBadge category={card.category} />
         </div>
         <div style={{ fontSize: '16px', fontWeight: 500, color: '#f1f5f9', lineHeight: 1.4 }}>{card.display_label || card.title}</div>
-        {card.interpretation && <div style={{ fontSize: '11px', color: '#64748b', lineHeight: 1.5 }}>{card.interpretation}</div>}
+        {card.interpretation && <div style={{ fontSize: '11px', color: '#8a9ab5', lineHeight: 1.5 }}>{card.interpretation}</div>}
 
         {/* Outcome probability history chart */}
         {(() => {
@@ -258,7 +258,7 @@ function FeaturedCard({ card }: { card: PolyCard }) {
                     labelFormatter={() => ''}
                   />
                   <Legend
-                    wrapperStyle={{ fontSize: '8px', color: '#475569', paddingTop: '2px' }}
+                    wrapperStyle={{ fontSize: '8px', color: '#647a96', paddingTop: '2px' }}
                     formatter={(v: string) => v.length > 18 ? v.slice(0,18)+'…' : v}
                   />
                 </LineChart>
@@ -275,7 +275,7 @@ function FeaturedCard({ card }: { card: PolyCard }) {
           <div style={{ textAlign: 'right' }}>
             {showTrend && <div style={{ fontSize: '13px', fontWeight: 'bold', color: (change ?? 0) > 0 ? '#22c55e' : '#ef4444' }}>{(change ?? 0) > 0 ? '▲' : '▼'} {Math.abs(Math.round((change ?? 0) * 1000) / 10)}pp</div>}
             <div style={{ fontSize: '11px', fontWeight: 700, color: '#94a3b8' }}>{fmtVol(card.volume_24hr)} 24h vol</div>
-            <div style={{ fontSize: '10px', fontWeight: 700, color: '#64748b', marginTop: '2px' }}>ends {card.ends}</div>
+            <div style={{ fontSize: '10px', fontWeight: 700, color: '#8a9ab5', marginTop: '2px' }}>ends {card.ends}</div>
           </div>
         </div>
       </div>
@@ -320,7 +320,7 @@ function SmallCard({ card }: { card: PolyCard }) {
           </div>
           <div style={{ textAlign: 'right' }}>
             <div style={{ fontSize: '11px', fontWeight: 700, color: '#94a3b8' }}>{fmtVol(card.volume_24hr)}</div>
-            <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', marginTop: '2px' }}>ends {card.ends}</div>
+            <div style={{ fontSize: '11px', fontWeight: 700, color: '#8a9ab5', marginTop: '2px' }}>ends {card.ends}</div>
           </div>
         </div>
       </div>
@@ -375,7 +375,7 @@ function OverviewBanner({ overview, live }: { overview: OverviewResponse | null;
     <div style={{
       position: 'absolute', top: 0, left: 0, right: 0,
       height: `${STRIP_H}px`,
-      background: '#060c16',
+      background: '#030609',
       borderBottom: '1px solid #111e2e',
       overflow: 'hidden',
       display: 'flex', alignItems: 'center',
@@ -388,7 +388,7 @@ function OverviewBanner({ overview, live }: { overview: OverviewResponse | null;
           <div key={i} style={{ minWidth: '140px', borderRight: '1px solid #0f1a2a', padding: '4px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '2px', color: '#94a3b8', whiteSpace: 'nowrap', overflow: 'hidden', maxWidth: '80px' }}>{item.label}</span>
-              <span style={{ fontSize: '11px', fontWeight: 700, color: item.pct === null ? '#475569' : item.pct >= 0 ? '#22c55e' : '#ef4444' }}>
+              <span style={{ fontSize: '11px', fontWeight: 700, color: item.pct === null ? '#647a96' : item.pct >= 0 ? '#22c55e' : '#ef4444' }}>
                 {item.pct === null ? '—' : (item.pct >= 0 ? '+' : '') + item.pct.toFixed(2) + '%'}
               </span>
             </div>
@@ -501,14 +501,14 @@ function fmtNetRet(v: number | null): string {
   return (v >= 0 ? '+' : '') + (v * 100).toFixed(2) + '%'
 }
 function wrColor(v: number | null): string {
-  if (v === null) return '#475569'
+  if (v === null) return '#647a96'
   if (v >= 0.6) return '#22c55e'
   if (v >= 0.5) return '#84cc16'
   if (v >= 0.4) return '#f59e0b'
   return '#ef4444'
 }
 function netRetColor(v: number | null): string {
-  if (v === null) return '#475569'
+  if (v === null) return '#647a96'
   if (v > 0.001) return '#22c55e'
   if (v < -0.001) return '#ef4444'
   return '#94a3b8'
@@ -599,7 +599,7 @@ function SimMetricRow({ label, val5m, valDay, color5m, colorDay, fmt }: {
   const rowS: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px' }
   return (
     <div style={rowS}>
-      <span style={{ fontSize: '8px', color: '#475569', minWidth: '70px' }}>{label}</span>
+      <span style={{ fontSize: '8px', color: '#647a96', minWidth: '70px' }}>{label}</span>
       <div style={{ display: 'flex', gap: '10px' }}>
         <span style={{ fontSize: '10px', fontWeight: 600, color: color5m, fontFamily: "'Courier New', monospace", minWidth: '36px', textAlign: 'right' }}>
           {fmt(val5m)}
@@ -643,13 +643,13 @@ function StockTable() {
   }
   const tdS: React.CSSProperties = { fontSize: '13px', padding: '10px 12px', textAlign: 'right', whiteSpace: 'nowrap', verticalAlign: 'middle' }
   const inputS: React.CSSProperties = {
-    width: '60px', padding: '4px 8px', background: '#060c16', border: '1px solid #1e3a5f',
-    borderRadius: '3px', color: '#93c5fd', fontSize: '13px', fontFamily: "'Courier New', monospace",
+    width: '50px', padding: '3px 5px', background: '#030609', border: '1px solid #1e3a5f',
+    borderRadius: '3px', color: '#93c5fd', fontSize: '11px', fontFamily: "'Courier New', monospace",
   }
   const toggleBtn = (m: 'portfolio' | 'individual') => ({
-    padding: '6px 18px', fontSize: '13px', fontWeight: 700, letterSpacing: '1px',
+    padding: '4px 12px', fontSize: '11px', fontWeight: 700, letterSpacing: '0.8px',
     fontFamily: "'Courier New', monospace", cursor: 'pointer', border: '1px solid #1e3a5f',
-    borderRadius: '3px', background: mode === m ? '#0d2a4a' : '#060c16',
+    borderRadius: '3px', background: mode === m ? '#0d2a4a' : '#030609',
     color: mode === m ? '#38bdf8' : '#94a3b8',
   } as React.CSSProperties)
 
@@ -688,34 +688,34 @@ function StockTable() {
       </div>
 
       {/* ── Param controls ── */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '20px', padding: '10px 16px', background: '#08101e', border: '1px solid #0f1a2a', borderRadius: '6px', flexWrap: 'wrap' }}>
-        <span style={{ fontSize: '12px', letterSpacing: '1.5px', color: '#ffffff', textTransform: 'uppercase', fontWeight: 700 }}>Params</span>
-        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: '#ffffff' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '7px 12px', background: '#08101e', border: '1px solid #0f1a2a', borderRadius: '6px', flexWrap: 'nowrap', overflowX: 'auto' }}>
+        <span style={{ fontSize: '10px', letterSpacing: '1.5px', color: '#ffffff', textTransform: 'uppercase', fontWeight: 700, whiteSpace: 'nowrap' }}>Params</span>
+        <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: '#ffffff', whiteSpace: 'nowrap' }}>
           Leverage
           <input type="number" min={1} max={10} step={0.5} value={leverage} style={inputS}
             onChange={e => setLeverage(Math.max(1, Number(e.target.value)))} />×
         </label>
-        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: '#ffffff' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: '#ffffff', whiteSpace: 'nowrap' }}>
           Commission
           <input type="number" min={0} max={50} step={0.5} value={commission} style={inputS}
             onChange={e => setCommission(Math.max(0, Number(e.target.value)))} />bps
         </label>
-        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: '#ffffff' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: '#ffffff', whiteSpace: 'nowrap' }}>
           Min Signal
           <input type="number" min={0} max={1} step={0.01} value={minConf} style={inputS}
             onChange={e => setMinConf(Math.max(0, Number(e.target.value)))} />
         </label>
-        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: '#ffffff' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: '#ffffff', whiteSpace: 'nowrap' }}>
           Max Bet
           <input type="number" min={0.01} max={1} step={0.05} value={maxBetPct} style={inputS}
             onChange={e => setMaxBetPct(Math.max(0.01, Number(e.target.value)))} />
         </label>
-        <div style={{ display: 'flex', gap: '6px', marginLeft: 'auto', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '5px', marginLeft: 'auto', alignItems: 'center', whiteSpace: 'nowrap' }}>
           <button
             onClick={runBacktest}
             disabled={btLoading}
             style={{
-              padding: '6px 20px', fontSize: '13px', fontWeight: 800, letterSpacing: '1px',
+              padding: '4px 14px', fontSize: '11px', fontWeight: 800, letterSpacing: '1px',
               fontFamily: "'Courier New', monospace", cursor: btLoading ? 'not-allowed' : 'pointer',
               border: '1px solid #38bdf8', borderRadius: '3px',
               background: btLoading ? '#0a1a2a' : '#0d2a4a',
@@ -726,7 +726,7 @@ function StockTable() {
           </button>
           <button style={toggleBtn('individual')} onClick={() => setMode('individual')}>Individual</button>
           <button style={toggleBtn('portfolio')} onClick={() => setMode('portfolio')}>Portfolio</button>
-          <span style={{ fontSize: '12px', color: '#94a3b8', marginLeft: '12px' }}>
+          <span style={{ fontSize: '10px', color: '#94a3b8', marginLeft: '8px', whiteSpace: 'nowrap' }}>
             {btData ? `$${cap.toLocaleString()} · 60d · after fees` : '—'}
           </span>
         </div>
@@ -737,7 +737,7 @@ function StockTable() {
         <div style={{ overflowX: 'auto', background: '#08101e', border: '1px solid #0f1a2a', borderRadius: '6px' }}>
           <table style={{ borderCollapse: 'collapse', width: '100%', fontFamily: "'Courier New', monospace" }}>
             <thead>
-              <tr style={{ background: '#060c16' }}>
+              <tr style={{ background: '#030609' }}>
                 <th style={{ ...thS, textAlign: 'left' }}>Symbol</th>
                 <th style={{ ...thS, textAlign: 'center' }} colSpan={2}>Win Rate</th>
                 <th style={{ ...thS, textAlign: 'center' }} colSpan={2}>Hit Rate</th>
@@ -762,7 +762,7 @@ function StockTable() {
             <tbody>
               {BT_TICKERS.map((ticker, i) => {
                 const bt  = btData?.individual[ticker]
-                const bg1 = i % 2 === 0 ? '#08101e' : '#060c16'
+                const bg1 = i % 2 === 0 ? '#08101e' : '#030609'
                 return (
                   <tr key={ticker} style={{ background: bg1, borderBottom: '1px solid #0a1628' }}>
                     <td style={{ ...tdS, textAlign: 'left' }}>
@@ -780,16 +780,16 @@ function StockTable() {
                     <td style={{ ...tdS, fontSize: '14px', color: wrColor(bt?.hit_rate_day ?? null) }}>
                       {fmtPct(bt?.hit_rate_day ?? null)}
                     </td>
-                    <td style={{ ...tdS, fontSize: '14px', color: bt?.sharpe == null ? '#475569' : bt.sharpe > 0 ? '#22c55e' : '#ef4444' }}>
+                    <td style={{ ...tdS, fontSize: '14px', color: bt?.sharpe == null ? '#647a96' : bt.sharpe > 0 ? '#22c55e' : '#ef4444' }}>
                       {bt?.sharpe == null ? '—' : bt.sharpe.toFixed(2)}
                     </td>
-                    <td style={{ ...tdS, fontSize: '14px', color: bt?.calmar == null ? '#475569' : bt.calmar > 1 ? '#22c55e' : bt.calmar > 0 ? '#94a3b8' : '#ef4444' }}>
+                    <td style={{ ...tdS, fontSize: '14px', color: bt?.calmar == null ? '#647a96' : bt.calmar > 1 ? '#22c55e' : bt.calmar > 0 ? '#94a3b8' : '#ef4444' }}>
                       {bt?.calmar == null ? '—' : bt.calmar.toFixed(2)}
                     </td>
                     <td style={{ ...tdS, fontSize: '14px', color: '#f87171' }}>
                       {bt?.mdd == null ? '—' : `-${(bt.mdd * 100).toFixed(1)}%`}
                     </td>
-                    <td style={{ ...tdS, fontSize: '14px', color: bt?.profit_factor == null ? '#475569' : bt.profit_factor > 1 ? '#22c55e' : '#ef4444' }}>
+                    <td style={{ ...tdS, fontSize: '14px', color: bt?.profit_factor == null ? '#647a96' : bt.profit_factor > 1 ? '#22c55e' : '#ef4444' }}>
                       {bt?.profit_factor == null ? '—' : bt.profit_factor.toFixed(2)}
                     </td>
                     <td style={{ ...tdS, fontSize: '14px', color: netRetColor(bt?.cum_ret ?? null) }}>
@@ -814,10 +814,10 @@ function StockTable() {
       {mode === 'portfolio' && btData && (() => {
         const p = btData.portfolio
         const metricCard = (label: string, val: string, color: string, sub?: string) => (
-          <div style={{ background: '#060c16', border: '1px solid #0f2a40', borderRadius: '6px', padding: '12px 14px', minWidth: '0', flex: '1' }}>
-            <div style={{ fontSize: '11px', color: '#ffffff', letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '6px', fontWeight: 600 }}>{label}</div>
-            <div style={{ fontSize: '24px', fontWeight: 800, color, fontFamily: "'Courier New', monospace", lineHeight: 1.1 }}>{val}</div>
-            {sub && <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '4px' }}>{sub}</div>}
+          <div style={{ background: '#030609', border: '1px solid #0f2a40', borderRadius: '6px', padding: '8px 10px', minWidth: '0', flex: '1' }}>
+            <div style={{ fontSize: '9px', color: '#ffffff', letterSpacing: '0.8px', textTransform: 'uppercase', marginBottom: '4px', fontWeight: 600 }}>{label}</div>
+            <div style={{ fontSize: '18px', fontWeight: 800, color, fontFamily: "'Courier New', monospace", lineHeight: 1.1 }}>{val}</div>
+            {sub && <div style={{ fontSize: '10px', color: '#94a3b8', marginTop: '3px' }}>{sub}</div>}
           </div>
         )
         return (
@@ -842,7 +842,7 @@ function StockTable() {
               </div>
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 {Object.entries(p.asset_breakdown).map(([tk, pnl]) => (
-                  <div key={tk} style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#060c16', border: '1px solid #0f2a40', borderRadius: '4px', padding: '8px 14px' }}>
+                  <div key={tk} style={{ display: 'flex', alignItems: 'center', gap: '8px', background: '#030609', border: '1px solid #0f2a40', borderRadius: '4px', padding: '8px 14px' }}>
                     <span style={{ fontSize: '13px', fontWeight: 700, color: '#93c5fd' }}>{tk}</span>
                     <span style={{ fontSize: '14px', fontWeight: 600, color: pnl >= 0 ? '#22c55e' : '#ef4444', fontFamily: "'Courier New', monospace" }}>
                       {pnl >= 0 ? '+' : ''}${pnl.toFixed(0)}
@@ -957,13 +957,13 @@ function HeatmapTab() {
           ].map(q => (
             <div key={q.label} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
               <div style={{ width: '10px', height: '10px', borderRadius: '2px', background: q.color }} />
-              <span style={{ fontSize: '9px', color: '#475569' }}>{q.label} <span style={{ color: '#334155' }}>{q.desc}</span></span>
+              <span style={{ fontSize: '9px', color: '#647a96' }}>{q.label} <span style={{ color: '#334155' }}>{q.desc}</span></span>
             </div>
           ))}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           {lastFetch && <span style={{ fontSize: '9px', color: '#334155' }}>updated {lastFetch}</span>}
-          <button onClick={load} style={{ padding: '4px 10px', fontSize: '10px', cursor: 'pointer', border: '1px solid #0f1a2a', borderRadius: '4px', background: '#060c16', color: '#475569', fontFamily: "'Courier New', monospace" }}>↺ refresh</button>
+          <button onClick={load} style={{ padding: '4px 10px', fontSize: '10px', cursor: 'pointer', border: '1px solid #0f1a2a', borderRadius: '4px', background: '#030609', color: '#647a96', fontFamily: "'Courier New', monospace" }}>↺ refresh</button>
         </div>
       </div>
 
@@ -977,7 +977,7 @@ function HeatmapTab() {
           <table style={{ borderCollapse: 'collapse', width: '100%' }}>
             <thead>
               <tr>
-                <th style={{ width: '64px', textAlign: 'left', fontSize: '11px', color: '#475569', padding: '0 8px 8px', fontWeight: 400 }}>ASSET</th>
+                <th style={{ width: '64px', textAlign: 'left', fontSize: '11px', color: '#647a96', padding: '0 8px 8px', fontWeight: 400 }}>ASSET</th>
                 {allTimes.map(t => (
                   <th key={t} style={{ fontSize: '9px', color: '#334155', fontWeight: 400, padding: '0 2px 8px', textAlign: 'center', minWidth: '30px' }}>{t}</th>
                 ))}
@@ -1020,7 +1020,7 @@ function HeatmapTab() {
           <div key={stat.label} style={{ background: '#08101e', border: '1px solid #0f1a2a', borderRadius: '6px', padding: '14px 16px' }}>
             <div style={{ fontSize: '10px', color: '#334155', letterSpacing: '1px', textTransform: 'uppercase' }}>{stat.label}</div>
             <div style={{ fontSize: '26px', fontWeight: 800, color: '#f1f5f9', fontFamily: "'Courier New', monospace" }}>{stat.value}</div>
-            <div style={{ fontSize: '10px', color: '#475569', marginTop: '3px' }}>{stat.sub}</div>
+            <div style={{ fontSize: '10px', color: '#647a96', marginTop: '3px' }}>{stat.sub}</div>
           </div>
         ))}
       </div>
@@ -1059,12 +1059,12 @@ function SignalAlignmentTab() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div style={{ display: 'flex', gap: '16px' }}>
           {[{ label: '🟢 Aligned Bullish', desc: 'Prob↑ & Price↑' }, { label: '🔴 Aligned Bearish', desc: 'Prob↓ & Price↓' }, { label: '🟡 Divergent', desc: 'Disagreement' }, { label: '⬛ No Signal', desc: 'Low volume' }].map(q => (
-            <span key={q.label} style={{ fontSize: '10px', color: '#475569' }}>{q.label} <span style={{ color: '#334155' }}>{q.desc}</span></span>
+            <span key={q.label} style={{ fontSize: '10px', color: '#647a96' }}>{q.label} <span style={{ color: '#334155' }}>{q.desc}</span></span>
           ))}
         </div>
         <div style={{ display: 'flex', gap: '4px' }}>
           {[7, 30, 60].map(d => (
-            <button key={d} onClick={() => setDays(d)} style={{ padding: '5px 12px', fontSize: '11px', cursor: 'pointer', border: '1px solid #0f1a2a', borderRadius: '4px', background: days === d ? '#1e40af' : '#060c16', color: days === d ? '#93c5fd' : '#334155', fontFamily: "'Courier New', monospace" }}>
+            <button key={d} onClick={() => setDays(d)} style={{ padding: '5px 12px', fontSize: '11px', cursor: 'pointer', border: '1px solid #0f1a2a', borderRadius: '4px', background: days === d ? '#1e40af' : '#030609', color: days === d ? '#93c5fd' : '#334155', fontFamily: "'Courier New', monospace" }}>
               {d}D
             </button>
           ))}
@@ -1077,7 +1077,7 @@ function SignalAlignmentTab() {
           <table style={{ borderCollapse: 'collapse', width: '100%' }}>
             <thead>
               <tr>
-                <th style={{ width: '64px', textAlign: 'left', fontSize: '11px', color: '#475569', padding: '0 8px 8px', fontWeight: 400 }}>ASSET</th>
+                <th style={{ width: '64px', textAlign: 'left', fontSize: '11px', color: '#647a96', padding: '0 8px 8px', fontWeight: 400 }}>ASSET</th>
                 {allDates.map(d => <th key={d} style={{ fontSize: '9px', color: '#334155', fontWeight: 400, padding: '0 2px 8px', textAlign: 'center', minWidth: '26px' }}>{fmt(d)}</th>)}
               </tr>
             </thead>
@@ -1108,7 +1108,7 @@ function SignalAlignmentTab() {
           <div key={stat.label} style={{ background: '#08101e', border: '1px solid #0f1a2a', borderRadius: '6px', padding: '14px 16px' }}>
             <div style={{ fontSize: '10px', color: '#334155', letterSpacing: '1px', textTransform: 'uppercase' }}>{stat.label}</div>
             <div style={{ fontSize: '26px', fontWeight: 800, color: '#f1f5f9', fontFamily: "'Courier New', monospace" }}>{stat.value}</div>
-            <div style={{ fontSize: '10px', color: '#475569', marginTop: '3px' }}>{stat.sub}</div>
+            <div style={{ fontSize: '10px', color: '#647a96', marginTop: '3px' }}>{stat.sub}</div>
           </div>
         ))}
       </div>
@@ -1197,7 +1197,7 @@ function EquityTile({ record, signal, width = 100, height = 100, x, y, detailMod
       onMouseMove={e => setMouse({ x: e.clientX, y: e.clientY })}
       style={{ position: isPos ? 'absolute' : 'relative', left: x, top: y, width, height, borderRadius: '3px', border: `1px solid ${hover ? 'rgba(255,255,255,0.12)' : signalBorderColor(signal)}`, boxShadow: hover ? 'none' : signalGlowStyle(signal), overflow: 'hidden', cursor: 'pointer', boxSizing: 'border-box', transition: 'border-color 0.3s, box-shadow 0.3s' }}>
       <style>{`@keyframes sigPulse{0%,100%{opacity:1}50%{opacity:0.45}}`}</style>
-      <div style={{ position: 'absolute', inset: 0, background: '#0d1626' }} />
+      <div style={{ position: 'absolute', inset: 0, background: '#060c1a' }} />
       <div style={{ position: 'absolute', inset: 0, background: stockOverlay }} />
       <div style={{ position: 'absolute', inset: 0, background: polyOverlay }} />
       <div style={{ position: 'absolute', left: '50%', top: '-16%', width: '1px', height: '132%', background: hover ? 'rgba(226,232,240,0.34)' : 'rgba(226,232,240,0.2)', transform: 'rotate(45deg)', transformOrigin: 'center', zIndex: 1 }} />
@@ -1243,41 +1243,41 @@ function TileTooltip({ record, signal, x, y }: { record: LiveRecord; signal?: Si
   const left = x + 14
   const top = y - 8
   return (
-    <div style={{ position: 'fixed', left, top, zIndex: 9999, background: '#0a1220', border: '1px solid #1e3a5f', borderRadius: '6px', padding: '10px 14px', pointerEvents: 'none', minWidth: '190px', boxShadow: '0 6px 24px rgba(0,0,0,0.7)', fontFamily: "'Courier New', monospace" }}>
+    <div style={{ position: 'fixed', left, top, zIndex: 9999, background: '#04080e', border: '1px solid #1e3a5f', borderRadius: '6px', padding: '10px 14px', pointerEvents: 'none', minWidth: '190px', boxShadow: '0 6px 24px rgba(0,0,0,0.7)', fontFamily: "'Courier New', monospace" }}>
       <div style={{ fontSize: '13px', fontWeight: 700, color: '#f1f5f9', marginBottom: '6px', letterSpacing: '0.5px' }}>{record.label || record.ticker}</div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px' }}>
-          <span style={{ fontSize: '11px', color: '#64748b' }}>Price</span>
+          <span style={{ fontSize: '11px', color: '#8a9ab5' }}>Price</span>
           <span style={{ fontSize: '11px', color: '#f1f5f9' }}>${fmtPrice(record.last_close)}</span>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px' }}>
-          <span style={{ fontSize: '11px', color: '#64748b' }}>Return</span>
+          <span style={{ fontSize: '11px', color: '#8a9ab5' }}>Return</span>
           <span style={{ fontSize: '11px', color: retColor(record.ret_pct), fontWeight: 600 }}>{fmtRet(record.ret_pct)}</span>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px' }}>
-          <span style={{ fontSize: '11px', color: '#64748b' }}>Poly up</span>
+          <span style={{ fontSize: '11px', color: '#8a9ab5' }}>Poly up</span>
           <span style={{ fontSize: '11px', color: polyColor(record.poly_up_probability), fontWeight: 600 }}>{fmtProb(record.poly_up_probability)}</span>
         </div>
         {record.vol_ratio !== null && <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px' }}>
-          <span style={{ fontSize: '11px', color: '#64748b' }}>Vol ratio</span>
+          <span style={{ fontSize: '11px', color: '#8a9ab5' }}>Vol ratio</span>
           <span style={{ fontSize: '11px', color: record.vol_ratio > 1.5 ? '#4ade80' : '#94a3b8' }}>{record.vol_ratio.toFixed(2)}×</span>
         </div>}
         {signal && signal.true_sentiment !== null && <>
           <div style={{ borderTop: '1px solid #1e293b', marginTop: '4px', paddingTop: '4px' }} />
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px' }}>
-            <span style={{ fontSize: '11px', color: '#64748b' }}>True Sentiment</span>
+            <span style={{ fontSize: '11px', color: '#8a9ab5' }}>True Sentiment</span>
             <span style={{ fontSize: '11px', color: (signal.true_sentiment ?? 0) >= 0 ? '#22c55e' : '#ef4444', fontWeight: 600 }}>{((signal.true_sentiment ?? 0) >= 0 ? '+' : '') + (signal.true_sentiment ?? 0).toFixed(3)}</span>
           </div>
           {signal.bs_neutral_prob != null && <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px' }}>
-            <span style={{ fontSize: '11px', color: '#64748b' }}>BS prob</span>
+            <span style={{ fontSize: '11px', color: '#8a9ab5' }}>BS prob</span>
             <span style={{ fontSize: '11px', color: '#94a3b8' }}>{fmtProb(signal.bs_neutral_prob)}</span>
           </div>}
           {signal.stock_vol_ann != null && <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px' }}>
-            <span style={{ fontSize: '11px', color: '#64748b' }}>σ (ann)</span>
+            <span style={{ fontSize: '11px', color: '#8a9ab5' }}>σ (ann)</span>
             <span style={{ fontSize: '11px', color: '#94a3b8' }}>{(signal.stock_vol_ann * 100).toFixed(1)}%</span>
           </div>}
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px' }}>
-            <span style={{ fontSize: '11px', color: '#64748b' }}>Signal</span>
+            <span style={{ fontSize: '11px', color: '#8a9ab5' }}>Signal</span>
             <span style={{ fontSize: '11px', color: signal.signal_direction === 'up' ? '#22c55e' : '#ef4444' }}>{signal.signal_direction === 'up' ? '▲' : '▼'} score {signal.signal_quality_score}</span>
           </div>
         </>}
@@ -1298,7 +1298,7 @@ function RightTile({ record, detailMode = false }: { record: LiveRecord; detailM
       onMouseLeave={() => setHover(false)}
       onMouseMove={e => setMouse({ x: e.clientX, y: e.clientY })}
       style={{ minHeight: '72px', borderRadius: '3px', border: `1px solid ${hover ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.04)'}`, overflow: 'hidden', cursor: 'pointer', position: 'relative', boxSizing: 'border-box' }}>
-      <div style={{ position: 'absolute', inset: 0, background: '#0d1626' }} />
+      <div style={{ position: 'absolute', inset: 0, background: '#060c1a' }} />
       <div style={{ position: 'absolute', inset: 0, background: stockOverlay }} />
       <div style={{ position: 'absolute', inset: 0, background: polyOverlay }} />
       <div style={{ position: 'absolute', left: '50%', top: '-22%', width: '1px', height: '144%', background: hover ? 'rgba(226,232,240,0.34)' : 'rgba(226,232,240,0.2)', transform: 'rotate(45deg)', transformOrigin: 'center', zIndex: 1 }} />
@@ -1343,7 +1343,7 @@ function HowToReadPanel() {
     <div style={{ marginTop: '10px', borderTop: '1px solid #1e293b', paddingTop: '10px' }}>
       <button onClick={() => setOpen(o => !o)} style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px', padding: 0, width: '100%' }}>
         <span style={{ fontSize: '10px', letterSpacing: '1.5px', color: '#e2e8f0', textTransform: 'uppercase', fontWeight: 700 }}>How to Read</span>
-        <span style={{ fontSize: '10px', color: '#64748b', marginLeft: 'auto' }}>{open ? '▲' : '▼'}</span>
+        <span style={{ fontSize: '10px', color: '#8a9ab5', marginLeft: 'auto' }}>{open ? '▲' : '▼'}</span>
       </button>
       {open && (
         <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -1432,18 +1432,18 @@ function TableTab({ data, signalMap, liveSignalMap, onLoading }: { data: LiveRec
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
       <Banner records={data} />
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 0.62fr', gap: '1px', background: '#0a1420', borderRadius: '6px', overflow: 'visible' }}>
-      <div style={{ background: '#080e1a', padding: '10px', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 0.62fr', gap: '1px', background: '#04080e', borderRadius: '6px', overflow: 'visible' }}>
+      <div style={{ background: '#030810', padding: '10px', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
           <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#38bdf8' }} />
           <span style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '2px', color: '#cbd5e1', textTransform: 'uppercase' }}>Stocks</span>
-          <span style={{ marginLeft: '8px', padding: '3px 9px', fontSize: '11px', fontWeight: 600, border: '1px solid rgba(34,197,94,0.3)', borderRadius: '3px', background: 'rgba(34,197,94,0.08)', color: Object.keys(liveSignalMap).length > 0 ? '#22c55e' : '#64748b', fontFamily: "'Courier New', monospace" }}>
+          <span style={{ marginLeft: '8px', padding: '3px 9px', fontSize: '11px', fontWeight: 600, border: '1px solid rgba(34,197,94,0.3)', borderRadius: '3px', background: 'rgba(34,197,94,0.08)', color: Object.keys(liveSignalMap).length > 0 ? '#22c55e' : '#8a9ab5', fontFamily: "'Courier New', monospace" }}>
             {Object.keys(liveSignalMap).length > 0 ? '● LIVE BS' : '○ waiting...'}
           </span>
           <button onClick={() => setDetailMode(m => !m)} style={{ padding: '3px 9px', fontSize: '11px', fontWeight: 600, border: `1px solid ${detailMode ? 'rgba(251,191,36,0.4)' : 'rgba(255,255,255,0.1)'}`, borderRadius: '3px', background: detailMode ? 'rgba(251,191,36,0.1)' : 'transparent', color: detailMode ? '#fbbf24' : '#94a3b8', cursor: 'pointer', fontFamily: "'Courier New', monospace" }}>
             {detailMode ? '● detail' : '○ detail'}
           </button>
-          {(() => { const r = equityRecords.find(r => r.market_end_at ?? r.poly_target_date); const t = getTimingText(r?.market_end_at ?? r?.poly_target_date ?? null); return t ? <span style={{ fontSize: '11px', fontWeight: 600, color: '#94a3b8', marginLeft: 'auto' }}>{t}</span> : <span style={{ fontSize: '11px', color: '#475569', marginLeft: 'auto' }}>sized by market cap</span> })()}
+          {(() => { const r = equityRecords.find(r => r.market_end_at ?? r.poly_target_date); const t = getTimingText(r?.market_end_at ?? r?.poly_target_date ?? null); return t ? <span style={{ fontSize: '11px', fontWeight: 600, color: '#94a3b8', marginLeft: 'auto' }}>{t}</span> : <span style={{ fontSize: '11px', color: '#647a96', marginLeft: 'auto' }}>sized by market cap</span> })()}
         </div>
         <div ref={treeContainerRef} style={{ width: '100%', height: '480px', position: 'relative' }}>
           {tileLayout.map((tile, i) => (
@@ -1453,7 +1453,7 @@ function TableTab({ data, signalMap, liveSignalMap, onLoading }: { data: LiveRec
           ))}
         </div>
       </div>
-      <div style={{ background: '#080e1a', padding: '10px 10px 10px 0', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ background: '#030810', padding: '10px 10px 10px 0', display: 'flex', flexDirection: 'column' }}>
         <Section title="Indices" color="#38bdf8" records={indices} detailMode={detailMode} />
         <Section title="Crypto" color="#f59e0b" records={crypto} detailMode={detailMode} />
         <Section title="Commodities" color="#a78bfa" records={commodities} detailMode={detailMode} />
@@ -1540,7 +1540,7 @@ export default function LivePage() {
 
   if (loading && data.length === 0) {
     return (
-      <div style={{ background: '#080e1a', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Courier New', monospace", fontSize: '14px', color: '#334155' }}>
+      <div style={{ background: '#030810', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Courier New', monospace", fontSize: '14px', color: '#334155' }}>
         Warming up
         <style>{`@keyframes blink{0%{opacity:.2}20%{opacity:1}100%{opacity:.2}} span.dot{animation:blink 1.4s infinite reverse;animation-fill-mode:both} span.dot:nth-child(2){animation-delay:.2s} span.dot:nth-child(3){animation-delay:.4s}`}</style>
         <span className="dot">.</span><span className="dot">.</span><span className="dot">.</span>
@@ -1556,7 +1556,7 @@ export default function LivePage() {
   const dnStrong = strong.filter(s => s.signal_direction === 'down').length
 
   return (
-    <div style={{ background: '#080e1a', minHeight: '100vh', fontFamily: "'Courier New', monospace" }}>
+    <div style={{ background: '#030810', minHeight: '100vh', fontFamily: "'Courier New', monospace" }}>
 
       {/* Header */}
       <div style={{ padding: '10px 16px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -1579,7 +1579,7 @@ export default function LivePage() {
         <div style={{ paddingBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}>
           {tabLoading[tab] && (
             <>
-              <div style={{ width: '6px', height: '6px', borderRadius: '50%', border: '1px solid #334155', borderTopColor: '#64748b', animation: 'spin 0.8s linear infinite' }} />
+              <div style={{ width: '6px', height: '6px', borderRadius: '50%', border: '1px solid #334155', borderTopColor: '#8a9ab5', animation: 'spin 0.8s linear infinite' }} />
               <span style={{ fontSize: '9px', color: '#334155', letterSpacing: '1px' }}>updating</span>
             </>
           )}
@@ -1587,7 +1587,7 @@ export default function LivePage() {
       </div>
 
       {/* Tab content — lazy mount (first visit) then keep alive via display:none */}
-      <div style={{ margin: '0 12px 12px', background: '#060c16', border: '1px solid #0d1e3a', borderRadius: '0 6px 6px 6px' }}>
+      <div style={{ margin: '0 12px 12px', background: '#030609', border: '1px solid #0d1e3a', borderRadius: '0 6px 6px 6px' }}>
         {visited.has('overview') && (
           <div style={{ padding: '16px', display: tab === 'overview' ? 'block' : 'none' }}>
             <MarketOverviewTab live={data} onLoading={setTL('overview')} />

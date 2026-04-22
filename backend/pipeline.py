@@ -180,7 +180,7 @@ class Orderbook:
         data = []
         for i in range(self.days_back):
             target = now_local - timedelta(days=i)
-            slug = f"{key}-up-or-down-on-{target.strftime('%B-%-d-%Y').lower()}"
+            slug = f"{key}-up-or-down-on-{target.strftime('%B')}-{target.day}-{target.strftime('%Y')}".lower()
             try:
                 response = requests.get(f"{self.gamma_api}/{slug}")
                 if response.status_code == 200:

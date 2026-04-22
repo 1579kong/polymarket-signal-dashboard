@@ -162,8 +162,8 @@ export const fetchHealth = () =>
 export const fetchSignalsToday = () =>
   apiFetch<{ data: SignalToday[]; count: number }>('/api/signals/today')
 
-export const fetchAsset = (ticker: string, days = 1) =>
-  apiFetch<AssetDetail>(`/api/asset/${ticker}?days=${days}`)
+export const fetchAsset = (ticker: string, days = 1, extended = false) =>
+  apiFetch<AssetDetail>(`/api/asset/${ticker}?days=${days}${extended ? '&extended=true' : ''}`)
 
 export const fetchAssetPreopen = (ticker: string) =>
   apiFetch<{ ticker: string; preopen_series: ProbabilityPoint[] }>(`/api/asset/${ticker}/preopen`)

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 import sys
 import threading
 import time as _time
@@ -129,6 +130,7 @@ def serialize_signal_row(row: pd.Series) -> dict:
 def build_probability_series(
     df: pd.DataFrame,
     days: int,
+    extended: bool = False,
 ) -> list[dict]:
     """
     Build the probability_series for the asset chart.
@@ -170,11 +172,16 @@ def build_probability_series(
     df["hour_ny"] = df["ts_ny"].dt.hour
     df["minute_ny"] = df["ts_ny"].dt.minute
 
-    # ── 1D: full intraday for the most recent day ─────────────────────
+    # ── 1D: market hours (9:30 AM – 4:00 PM ET) unless extended ──────
     if days == 1:
         most_recent_date = df["date_ny"].max()
         intraday = df[df["date_ny"] == most_recent_date].copy()
         intraday = intraday.sort_values("TIMESTAMP")
+        if not extended:
+            market_mask = (
+                (intraday["hour_ny"] > 9) | ((intraday["hour_ny"] == 9) & (intraday["minute_ny"] >= 30))
+            ) & (intraday["hour_ny"] < 16)
+            intraday = intraday[market_mask]
         return [
             {
                 "timestamp": row["TIMESTAMP"].isoformat(),
@@ -496,6 +503,36 @@ def health():
     }
 
 
+_PIPELINE_RUNNING = False
+_PIPELINE_LOCK = threading.Lock()
+
+
+@app.post("/api/run-pipeline")
+def run_pipeline():
+    global _PIPELINE_RUNNING
+    with _PIPELINE_LOCK:
+        if _PIPELINE_RUNNING:
+            return {"status": "already_running"}
+        _PIPELINE_RUNNING = True
+
+    def _run():
+        global _PIPELINE_RUNNING
+        try:
+            script = Path(__file__).parent / "run_daily.py"
+            subprocess.run([sys.executable, str(script)], check=False)
+        finally:
+            with _PIPELINE_LOCK:
+                _PIPELINE_RUNNING = False
+
+    threading.Thread(target=_run, daemon=True).start()
+    return {"status": "started"}
+
+
+@app.get("/api/pipeline-status")
+def pipeline_status():
+    return {"running": _PIPELINE_RUNNING}
+
+
 @app.get("/api/signals/today")
 def signals_today():
     """
@@ -556,7 +593,7 @@ def asset_preopen(ticker: str):
 
 
 @app.get("/api/asset/{ticker}")
-def asset_detail(ticker: str, days: int = Query(default=1, ge=1, le=60)):
+def asset_detail(ticker: str, days: int = Query(default=1, ge=1, le=60), extended: bool = Query(default=False)):
     """
     Returns the time series needed for the asset detail page.
     """
@@ -569,12 +606,23 @@ def asset_detail(ticker: str, days: int = Query(default=1, ge=1, le=60)):
     asset_panel = filter_last_market_days(asset_panel, days)
     asset_panel = asset_panel.sort_values("TIMESTAMP")
 
-    # Build probability series: 1D = full intraday, multi-day = one pre-open point per day
-    prob_series = build_probability_series(asset_panel, days)
+    # For 1D, filter to market hours (9:30 AM – 4:00 PM ET) unless extended mode
+    panel_for_series = asset_panel
+    if days == 1 and not extended:
+        ny_tz = pytz.timezone("America/New_York")
+        ts = pd.to_datetime(asset_panel["TIMESTAMP"])
+        if ts.dt.tz is None:
+            ts = ts.dt.tz_localize("UTC")
+        ts_ny = ts.dt.tz_convert(ny_tz)
+        h, m = ts_ny.dt.hour, ts_ny.dt.minute
+        market_mask = ((h > 9) | ((h == 9) & (m >= 30))) & (h < 16)
+        panel_for_series = asset_panel[market_mask.values]
+
+    prob_series = build_probability_series(asset_panel, days, extended=extended)
 
     stock_series = []
     sentiment_series = []
-    for _, row in asset_panel.iterrows():
+    for _, row in panel_for_series.iterrows():
         timestamp = row["TIMESTAMP"].isoformat()
         stock_series.append(
             {
